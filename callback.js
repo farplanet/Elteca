@@ -8,6 +8,7 @@ const crmAvailable = typeof crmEndpoint === 'string' &&
   /^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(crmEndpoint);
 const nameField = document.querySelector('#callback-name');
 const phoneField = document.querySelector('#callback-phone');
+const consentField = document.querySelector('#callback-consent');
 const dialogFields = dialog?.querySelector('#callback-fields');
 const dialogComplete = dialog?.querySelector('#callback-complete');
 const completeButton = dialogComplete?.querySelector('button');
@@ -37,6 +38,8 @@ if (typeof dialog?.showModal === 'function') {
       selectPlan(link.dataset.plan);
       dialogFields.hidden = false;
       dialogComplete.hidden = true;
+      consentField.checked = false;
+      consentField.setCustomValidity('');
       if (!submitButton.disabled) status.textContent = '';
       dialog.showModal();
       event.preventDefault();
@@ -61,6 +64,13 @@ for (const field of [nameField, phoneField]) {
   });
   field.addEventListener('input', () => field.setCustomValidity(''));
 }
+
+consentField.addEventListener('invalid', () => {
+  if (consentField.validity.valueMissing) {
+    consentField.setCustomValidity('Отметьте согласие на обработку персональных данных.');
+  }
+});
+consentField.addEventListener('change', () => consentField.setCustomValidity(''));
 
 form.addEventListener('submit', async (event) => {
   event.preventDefault();
@@ -96,6 +106,7 @@ form.addEventListener('submit', async (event) => {
   submitButton.disabled = true;
   nameField.readOnly = true;
   phoneField.readOnly = true;
+  consentField.disabled = true;
   status.textContent = 'Отправляем заявку…';
 
   try {
@@ -131,6 +142,7 @@ form.addEventListener('submit', async (event) => {
     submitButton.disabled = false;
     nameField.readOnly = false;
     phoneField.readOnly = false;
+    consentField.disabled = false;
   }
 });
 

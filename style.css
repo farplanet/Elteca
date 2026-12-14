@@ -425,7 +425,7 @@ body:has(.callback-dialog[open]) {
   font-weight: 500;
 }
 
-.callback-content input,
+.callback-content input:not([type="checkbox"]),
 .callback-content textarea {
   display: block;
   width: 100%;
@@ -441,6 +441,33 @@ body:has(.callback-dialog[open]) {
 .callback-content :focus-visible {
   outline: 2px solid #8bc5ff;
   outline-offset: 2px;
+}
+
+.callback-consent {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: start;
+  gap: 10px;
+  margin-bottom: 16px;
+  font-size: 15px;
+}
+
+.callback-consent input {
+  width: 18px;
+  height: 18px;
+  margin: 3px 0 0;
+  accent-color: var(--blue);
+  cursor: pointer;
+}
+
+.callback-consent label {
+  display: inline;
+  font-weight: inherit;
+  cursor: pointer;
+}
+
+.callback-consent a {
+  text-decoration: underline;
 }
 
 .callback-note,
@@ -475,7 +502,7 @@ body:has(.callback-dialog[open]) {
   cursor: pointer;
 }
 
-.callback-dialog input,
+.callback-dialog input:not([type="checkbox"]),
 .callback-dialog textarea {
   margin-bottom: 16px;
   padding: 12px 15px;
@@ -488,7 +515,7 @@ body:has(.callback-dialog[open]) {
   color: #697386;
 }
 
-.callback-dialog input:focus,
+.callback-dialog input:not([type="checkbox"]):focus,
 .callback-dialog textarea:focus {
   border-color: #2585ff;
   outline: 1px solid #2585ff;
