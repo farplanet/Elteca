@@ -333,6 +333,18 @@
   letter-spacing: -0.06em;
 }
 
+.landing-plan .landing-plan-price {
+  margin-top: auto;
+  color: var(--landing-accent);
+  font-size: 2em;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.landing-plan-price strong {
+  white-space: nowrap;
+}
+
 .landing-plan-action {
   display: flex;
   justify-content: space-between;
