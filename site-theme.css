@@ -576,3 +576,20 @@
     min-height: 0;
   }
 }
+
+.landing-review,
+.landing-review blockquote {
+  margin: 0;
+}
+
+.landing-review figcaption {
+  margin-top: auto;
+  color: var(--landing-accent);
+  font-weight: 600;
+}
+
+.landing-review figcaption span {
+  color: var(--muted);
+  font-size: 0.875em;
+  font-weight: 400;
+}
